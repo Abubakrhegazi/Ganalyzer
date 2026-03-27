@@ -9,12 +9,14 @@ from app.database import init_db
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings = get_settings()
-    init_db(settings.DATABASE_URL)
+    import app.database as _db
+    _owned = _db.engine is None
+    if _owned:
+        settings = get_settings()
+        init_db(settings.DATABASE_URL)
     yield
-    from app.database import engine
-    if engine:
-        await engine.dispose()
+    if _owned and _db.engine:
+        await _db.engine.dispose()
 
 
 def create_app() -> FastAPI:

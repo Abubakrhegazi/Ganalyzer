@@ -13,6 +13,19 @@ from app.models import job, report  # noqa: F401 — register models
 TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
 
+@pytest.fixture(scope="session", autouse=True)
+def set_test_env(tmp_path_factory):
+    """Set minimum required env vars for all tests so Settings() can instantiate."""
+    os.environ.setdefault("DATABASE_URL", "sqlite+aiosqlite:///:memory:")
+    os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
+    os.environ.setdefault("ANTHROPIC_API_KEY", "sk-test")
+    # Clear lru_cache so tests that reload config get fresh Settings
+    from app.config import get_settings
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
 @pytest.fixture(scope="session")
 def event_loop():
     loop = asyncio.new_event_loop()
