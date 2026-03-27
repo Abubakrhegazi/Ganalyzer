@@ -6,7 +6,21 @@
       "Bash(python3 -m poetry --version)",
       "Read(//c/Users/Abubakr Hegazi/AppData/Local/Programs/Python//**)",
       "Read(//c/Users/Abubakr Hegazi/.local/bin//**)",
-      "Read(//c/Users/Abubakr Hegazi/AppData/Roaming/Python//**)"
+      "Read(//c/Users/Abubakr Hegazi/AppData/Roaming/Python//**)",
+      "Bash(\"/c/Users/Abubakr Hegazi/AppData/Local/Programs/Python/Python313/python.exe\" --version)",
+      "Bash(\"/c/Users/Abubakr Hegazi/AppData/Local/Programs/Python/Python313/python.exe\" -m poetry --version)",
+      "Bash(cmd /c \"where poetry\")",
+      "Bash(cmd /c \"py --version\")",
+      "Bash(cmd /c \"where poetry 2>&1\")",
+      "Bash(cmd /c \"py -3.11 --version 2>&1 & py -3 --version 2>&1 & pip --version 2>&1\")",
+      "Read(//c/Users/**)",
+      "Read(//c/ProgramData/**)",
+      "Read(//c/Program Files/**)",
+      "Bash(pip3 install:*)",
+      "Bash(py --version)",
+      "Bash(py -m pip show poetry)",
+      "Bash(py -m pip install poetry)",
+      "Bash(py -m poetry --version)"
     ]
   }
 }
