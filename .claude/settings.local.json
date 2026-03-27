@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(poetry install:*)",
+      "Bash(python -m poetry install)",
+      "Bash(python3 -m poetry --version)",
+      "Read(//c/Users/Abubakr Hegazi/AppData/Local/Programs/Python//**)",
+      "Read(//c/Users/Abubakr Hegazi/.local/bin//**)",
+      "Read(//c/Users/Abubakr Hegazi/AppData/Roaming/Python//**)"
+    ]
+  }
+}
